@@ -117,6 +117,16 @@ header{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:bl
 .movil-phone span{display:block;margin-top:12px;font-size:.9rem;color:var(--muted);font-weight:600}
 @media(max-width:600px){.movil-phone img{height:420px}}
 
+/* PRODUCTIVIDAD */
+.prod{background:linear-gradient(180deg,#fff,var(--soft))}
+.prod-tag{display:block;width:fit-content;margin:0 auto 14px;background:rgba(76,175,104,.14);border:1px solid rgba(76,175,104,.45);color:var(--green-1);padding:6px 15px;border-radius:30px;font-weight:700;font-size:.78rem;letter-spacing:1px;text-transform:uppercase}
+.prod-tag::before{content:"Nouveau module"}
+.prod .fgrid{margin:34px 0 0}
+.prod .shots-grid{align-items:start}
+.prod .movil-row{margin-bottom:34px}
+.prod-cta{text-align:center;margin-top:36px}
+.prod-cta p{color:var(--muted);font-size:.95rem;max-width:640px;margin:0 auto 16px;font-style:italic}
+
 /* COMO FUNCIONA */
 .how{background:linear-gradient(180deg,var(--soft),var(--bg))}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1000px;margin:0 auto}
@@ -260,6 +270,7 @@ footer .yr{font-style:italic;color:#8a928c;margin-top:6px}
     </div>
     <div class="links">
       <a href="#features" class="btn btn-ghost btn-sm">Fonctionnalités</a>
+      <a href="#productividad" class="btn btn-ghost btn-sm">Productivité</a>
       <a href="#planes" class="btn btn-ghost btn-sm">Formules</a>
       <a href="#demo" class="btn btn-primary btn-sm">Demander une démo</a>
     </div>
@@ -367,6 +378,60 @@ footer .yr{font-style:italic;color:#8a928c;margin-top:6px}
     <div class="shots-grid">
       <div class="shot-card"><img src="../assets/capturas/informe-1.jpeg" alt="Rapport PDF · synthèse"/><div class="cap"><h4>Synthèse + production quotidienne</h4><p>Les indicateurs du mois, la comparaison avec la période précédente et un graphique quotidien avec l'objectif.</p></div></div>
       <div class="shot-card"><img src="../assets/capturas/informe-2.jpeg" alt="Rapport PDF · détail et conclusions"/><div class="cap"><h4>Détail et conclusions</h4><p>Répartition par type de pièce, résumé hebdomadaire, alertes et conclusions automatiques.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTIVIDAD -->
+<section class="section prod" id="productividad">
+  <div class="container">
+    <span class="prod-tag"></span>
+    <h2 class="section-title">Productivité : combien de temps chaque machine perd, et pourquoi</h2>
+    <p class="section-sub">Chaque arrêt de chaque machine, mesuré à la minute. Vous voyez qui est responsable, ce qui l'a causé et où part votre temps. Sans papier, sans tableur fait à la main.</p>
+    <div class="shots-grid">
+      <div class="shot-card wide"><img src="../assets/capturas/prod-envivo-pc.webp" alt="Écran En direct de Productivité : les lignes de noyaux, de dosses et de déchiquetage, avec une machine à l'arrêt" title="Écran En direct de Productivité : les lignes de noyaux, de dosses et de déchiquetage, avec une machine à l'arrêt" width="1600" height="900" loading="lazy" decoding="async"/><div class="cap"><h4>Votre ligne, en direct</h4><p>Le schéma de vos lignes (noyaux, dosses et déchiquetage) avec l'état de chaque machine, le flux animé, la cadence, le % d'efficacité et les minutes perdues. Sur PC, tablette ou mobile.</p></div></div>
+    </div>
+    <div class="fgrid">
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>L'état de chaque machine, à l'instant</h3><p>En production, à l'arrêt, bloquée ou sans matière, avec la cadence et les minutes perdues de chacune.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><h3>Qui est responsable</h3><p>Si une machine s'arrête et que les autres suivent, le temps perdu est attribué à celle qui s'est arrêtée la première.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Chaque arrêt, avec sa cause</h3><p>Automatique, grâce aux signaux de l'automate, ou d'un geste de l'opérateur sur la tablette. Les arrêts planifiés sont visibles mais ne comptent pas comme une perte.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-4"/></svg></div><h3>Efficacité et goulot d'étranglement</h3><p>Par machine et par ligne, par jour, semaine ou mois. Vous voyez la machine qui vous coûte le plus et la cause qui prend le plus de temps.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></div><h3>Des rapports sans les demander</h3><p>PDF mensuel avec le logo de votre entreprise, Excel, tous les rapports dans un seul e-mail et le résumé Productivité du matin.</p></div>
+      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Assistant IA</h3><p>Posez-lui des questions sur votre ligne : il répond avec vos propres chiffres. Avec des boutons pour les questions habituelles.</p></div>
+    </div>
+
+    <div class="shots-sub">Quand quelque chose s'arrête, vous savez qui est responsable</div>
+    <div class="shots-grid">
+      <div class="shot-card wide"><img src="../assets/capturas/prod-culpa.webp" alt="Une machine à l'arrêt sur la ligne de noyaux ; les autres, bloquées ou sans matière à cause d'elle" title="Une machine à l'arrêt sur la ligne de noyaux ; les autres, bloquées ou sans matière à cause d'elle" width="1330" height="526" loading="lazy" decoding="async"/><div class="cap"><h4>Une machine s'est arrêtée</h4><p>Celles d'avant se bloquent et celles d'après manquent de bois. Le temps perdu n'est attribué qu'à celle qui s'est arrêtée la première.</p></div></div>
+      <div class="shot-card"><img src="../assets/capturas/prod-detalle.webp" alt="Détail d'une machine avec sa courbe et ses derniers incidents" title="Détail d'une machine avec sa courbe et ses derniers incidents" width="1100" height="966" loading="lazy" decoding="async"/><div class="cap"><h4>Touchez une machine et voyez-la de l'intérieur</h4><p>Cadence, courbe des 30 dernières minutes et derniers incidents, chacun avec sa cause.</p></div></div>
+      <div class="shot-card"><img src="../assets/capturas/prod-causas.webp" alt="Boutons de cause sur la tablette : panne électrique, manque de matière, maintenance…" title="Boutons de cause sur la tablette : panne électrique, manque de matière, maintenance…" width="1100" height="510" loading="lazy" decoding="async"/><div class="cap"><h4>Un geste sur la tablette</h4><p>L'opérateur sélectionne les arrêts et touche la cause. Si la cause automatique n'est pas la bonne, il la change.</p></div></div>
+    </div>
+
+    <div class="shots-sub">Où et pourquoi on perd du temps</div>
+    <div class="shots-grid">
+      <div class="shot-card wide"><img src="../assets/capturas/prod-eficiencia.webp" alt="Écran Efficacité : efficacité de la ligne, temps perdu, goulot d'étranglement et causes" title="Écran Efficacité : efficacité de la ligne, temps perdu, goulot d'étranglement et causes" width="1600" height="900" loading="lazy" decoding="async"/><div class="cap"><h4>Efficacité du mois</h4><p>L'efficacité de la ligne face à l'objectif, le temps perdu, le goulot d'étranglement et chaque cause classée par le temps qu'elle prend.</p></div></div>
+    </div>
+
+    <div class="shots-sub">Rapports et assistant, toujours à portée de main</div>
+    <div class="movil-row">
+      <div class="movil-phone"><img src="../assets/capturas/prod-envivo-movil.webp" alt="Écran En direct de Productivité sur mobile" title="Écran En direct de Productivité sur mobile" width="780" height="1688" loading="lazy" decoding="async"/><span>En direct, sur mobile</span></div>
+      <div class="movil-phone"><img src="../assets/capturas/prod-asistente-movil.webp" alt="Assistant IA de Productivité sur mobile" title="Assistant IA de Productivité sur mobile" width="700" height="1120" loading="lazy" decoding="async"/><span>Assistant IA</span></div>
+    </div>
+    <div class="shots-grid">
+      <div class="shot-card"><img src="../assets/capturas/prod-informe.webp" alt="Page du rapport mensuel de Productivité en PDF" title="Page du rapport mensuel de Productivité en PDF" width="1121" height="651" loading="lazy" decoding="async"/><div class="cap"><h4>Rapport mensuel en PDF</h4><p>« Le mois en une page » et le détail de chaque machine, avec le logo de votre entreprise.</p></div></div>
+      <div class="shot-card"><img src="../assets/capturas/prod-excel.webp" alt="Feuille Excel exportée avec les arrêts d'une machine" title="Feuille Excel exportée avec les arrêts d'une machine" width="1160" height="489" loading="lazy" decoding="async"/><div class="cap"><h4>Export Excel</h4><p>Arrêts, micro-arrêts, changements de format et production de chaque machine, une feuille par machine.</p></div></div>
+    </div>
+
+    <div class="shots-sub">Comment ça s'installe</div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h4>Des capteurs sur les machines</h4><p>Bitt installe des cellules photoélectriques sur les machines que vous voulez mesurer.</p></div>
+      <div class="step"><div class="n">2</div><h4>Un automate Bitt</h4><p>Un automate Schneider, monté et programmé par Bitt, envoie les signaux à la plateforme.</p></div>
+      <div class="step"><div class="n">3</div><h4>Rien à changer sur vos machines</h4><p>Les capteurs s’ajoutent à ce que vous avez déjà. Installation clé en main.</p></div>
+    </div>
+
+    <div class="prod-cta">
+      <p>Module Productivité · prix sur demande, selon les machines et les lignes à mesurer.</p>
+      <a href="#demo" class="btn btn-primary">Demander une démo</a>
     </div>
   </div>
 </section>
