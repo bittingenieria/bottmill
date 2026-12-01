@@ -299,6 +299,14 @@ body.lb-open{overflow:hidden}
   .swipe-hint{margin:-30px 0 12px}
   .stepline div{padding:10px 12px}
 }
+/* ===== VÍDEO DE LA DEMO ===== */
+.shots .container{display:flex;flex-direction:column}
+.demo-video{text-align:center;margin:0 auto 30px}
+.dv-phone{width:min(250px,66vw);margin:0 auto;border-radius:30px;border:6px solid #1f1f1f;box-shadow:var(--shadow-s);overflow:hidden;background:#1f1f1f;line-height:0}
+.dv-phone video{display:block;width:100%;height:auto}
+.dv-cap{margin:14px auto 0;max-width:340px;font-size:.86rem;color:var(--muted);line-height:1.4}
+.demo-video + .swipe-hint{margin-top:0}
+@media(min-width:961px){.demo-video{order:1;margin:34px auto 0}}
 </style>
 </head>
 <body>
@@ -352,6 +360,10 @@ body.lb-open{overflow:hidden}
   <div class="container">
     <h2 class="section-title">Así se ve por dentro</h2>
     <p class="section-sub">Capturas reales de la plataforma BottMill en funcionamiento.</p>
+    <div class="demo-video">
+      <div class="dv-phone"><video muted loop playsinline preload="none" poster="assets/video/demo_movil_poster.webp" width="468" height="1014" aria-label="Vídeo: recorrido por la demo de BottMill en el móvil"><source src="assets/video/demo_movil.mp4" type="video/mp4"/><source src="assets/video/demo_movil.webm" type="video/webm"/></video></div>
+      <p class="dv-cap">Recorrido por la demo: dashboard, Productividad, una máquina y la eficiencia. Datos de ejemplo.</p>
+    </div>
     <p class="swipe-hint">Desliza para ver más · toca para ampliar</p>
     <div class="carousel">
       <figure class="slide"><button type="button" class="sl-img" data-zoom title="Ampliar"><img src="assets/capturas/pc-dashboard.jpeg" alt="Dashboard en tiempo real" width="1877" height="847" loading="lazy" decoding="async"/></button><figcaption class="cap"><h4>Dashboard en tiempo real</h4><p>Producción del día, objetivo y stock.</p></figcaption></figure>
@@ -644,6 +656,17 @@ document.getElementById('demoForm').addEventListener('submit',function(e){
     if(lb.classList.contains('open')&&(e.target===lb||e.target===x))close();
   });
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close();});
+})();
+</script>
+<script>
+(function(){
+  var v=document.querySelector('.demo-video video');if(!v)return;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){v.controls=true;return;}
+  function go(){var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true;});}
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){go();}else{v.pause();}});},{threshold:.35}).observe(v);
+  }else{go();}
 })();
 </script>
 </body>
