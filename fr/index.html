@@ -257,6 +257,69 @@ footer .yr{font-style:italic;color:#8a928c;margin-top:6px}
   .nav .left .wm{font-size:1.3rem}
   .nav .links .btn-primary{padding:9px 10px;font-size:.8rem}
 }
+/* ===== REDISEÑO MÓVIL: carrusel, chips, zoom ===== */
+.swipe-hint{display:none;text-align:center;color:var(--muted);font-size:.84rem;margin:-34px 0 14px}
+.carousel{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.carousel.c3{grid-template-columns:repeat(3,1fr)}
+.slide{margin:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;min-width:0}
+.sl-img{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:var(--soft);border:0;border-bottom:1px solid var(--line);padding:0;cursor:zoom-in;font:inherit}
+.sl-img{position:relative;overflow:hidden}
+.sl-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.sl-img:focus-visible,.zoom-b:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+.slide .cap{padding:11px 14px 14px}
+.slide .cap h4{font-size:.96rem;color:var(--green-1);font-weight:700;margin-bottom:2px;line-height:1.25}
+.slide .cap p{font-size:.84rem;color:var(--muted);line-height:1.4}
+.zoom-b{display:block;background:none;border:0;padding:0;cursor:zoom-in;font:inherit}
+.movil-row .zoom-b img{height:520px;width:auto;border-radius:22px;border:1px solid var(--line);box-shadow:var(--shadow-s);margin:0 auto}
+.shots .movil-row{margin-top:6px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.chips.c2x2{grid-template-columns:repeat(4,1fr)}
+.chip{display:flex;align-items:center;gap:12px;background:#fff;border-radius:14px;padding:14px;box-shadow:var(--shadow);border-left:4px solid var(--green);min-width:0}
+.chip .ic{flex:0 0 40px;width:40px;height:40px;background:var(--soft);border-radius:11px;display:flex;align-items:center;justify-content:center}
+.chip .ic svg{width:22px;height:22px;stroke:var(--green-d);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chip b{display:block;font-size:.94rem;color:var(--green-1);line-height:1.2;font-weight:700}
+.chip .s{display:block;font-size:.8rem;color:var(--muted);line-height:1.3;margin-top:3px}
+.more-line{text-align:center;color:var(--muted);font-size:.9rem;max-width:760px;margin:20px auto 0}
+.carousel.c3 .sl-img{aspect-ratio:16/10}
+.prod .swipe-hint{margin-top:-14px}
+.prod .section-sub{margin-bottom:30px}
+.prod .carousel{margin-bottom:6px}
+.prod .movil-row{margin:22px 0 0}
+.prod .chips{margin-top:30px}
+.stepline{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stepline div{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:600;font-size:.92rem;color:var(--ink);line-height:1.25}
+.stepline .n{flex:0 0 32px;width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--ft);font-weight:800;font-size:1.1rem}
+.shots .shots-sub,.prod .shots-sub{margin:34px 0 16px;font-size:1.3rem}
+.lb{position:fixed;inset:0;background:rgba(12,20,14,.97);z-index:300;display:none;overflow:auto;-webkit-overflow-scrolling:touch}
+.lb.open{display:flex}
+.lb img{margin:auto;display:block;max-width:94vw;max-height:90vh;width:auto;height:auto;border-radius:8px;background:#fff}
+.lb .x{position:fixed;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:#111;font-size:28px;line-height:1;cursor:pointer;z-index:2;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+body.lb-open{overflow:hidden}
+@media(max-width:960px){
+  .swipe-hint{display:block}
+  .carousel,.carousel.c3{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -22px;padding:4px 22px 14px;scroll-padding:0 22px;scrollbar-width:none}
+  .carousel::-webkit-scrollbar{display:none}
+  .slide{flex:0 0 min(340px,80vw);scroll-snap-align:start}
+  .movil-row.sw{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;margin:0 -22px;padding:4px 22px 14px;scrollbar-width:none;gap:16px}
+  .movil-row.sw::-webkit-scrollbar{display:none}
+  .movil-row.sw{scroll-padding:0 22px}
+  .movil-row.sw .movil-phone{flex:0 0 auto;scroll-snap-align:start}
+  .chips,.chips.c2x2{grid-template-columns:repeat(2,1fr)}
+  .stepline{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .carousel,.carousel.c3,.movil-row.sw{margin:0 -18px;padding-left:18px;padding-right:18px;scroll-padding:0 18px}
+  .movil-row .zoom-b img{height:330px;border-radius:18px}
+  .prod .movil-row .zoom-b img{height:300px}
+  .chips{gap:10px}
+  .chip{flex-direction:column;align-items:flex-start;gap:8px;padding:12px 12px 13px}
+  .chip .ic{width:34px;height:34px;flex-basis:34px;border-radius:10px}
+  .chip .ic svg{width:19px;height:19px}
+  .chip b{font-size:.9rem}.chip .s{font-size:.78rem}
+  .shots .shots-sub,.prod .shots-sub{margin:26px 0 12px;font-size:1.2rem}
+  .swipe-hint{margin:-30px 0 12px}
+  .stepline div{padding:10px 12px}
+}
 </style>
 </head>
 <body>
@@ -309,6 +372,32 @@ footer .yr{font-style:italic;color:#8a928c;margin-top:6px}
   </div>
 </section>
 
+<!-- GALERIA -->
+<section class="section shots" id="capturas">
+  <div class="container">
+    <h2 class="section-title">Découvrez-la de l'intérieur</h2>
+    <p class="section-sub">Captures d'écran réelles de la plateforme BottMill en fonctionnement.</p>
+    <p class="swipe-hint">Faites défiler · touchez pour agrandir</p>
+    <div class="carousel">
+      <figure class="slide"><button type="button" class="sl-img" data-zoom title="Agrandir"><img src="../assets/capturas/pc-dashboard.jpeg" alt="Tableau de bord en temps réel" width="1877" height="847" loading="lazy" decoding="async"/></button><figcaption class="cap"><h4>Tableau de bord en temps réel</h4><p>Production du jour, objectif et stock.</p></figcaption></figure>
+      <figure class="slide"><button type="button" class="sl-img" data-zoom title="Agrandir"><img src="../assets/capturas/pc-objetivos.jpeg" alt="Objectifs du jour" width="1883" height="860" loading="lazy" decoding="async"/></button><figcaption class="cap"><h4>Objectifs du jour</h4><p>Un objectif par indicateur, avec sa barre de progression.</p></figcaption></figure>
+      <figure class="slide"><button type="button" class="sl-img" data-zoom title="Agrandir"><img src="../assets/capturas/pc-hora.jpeg" alt="Production par heure" width="1877" height="857" loading="lazy" decoding="async"/></button><figcaption class="cap"><h4>Production par heure</h4><p>Courbe par heure et dernières pièces scannées.</p></figcaption></figure>
+      <figure class="slide"><button type="button" class="sl-img" data-zoom title="Agrandir"><img src="../assets/capturas/gen-historico.webp" alt="Écran Historique avec la production par jour et maximum, minimum, moyenne et total" width="1600" height="729" loading="lazy" decoding="async"/></button><figcaption class="cap"><h4>Historique</h4><p>Toute période, par indicateur.</p></figcaption></figure>
+      <figure class="slide"><button type="button" class="sl-img" data-zoom title="Agrandir"><img src="../assets/capturas/gen-pantalla-taller.webp" alt="Écran d'atelier avec la production du jour et la courbe réel face à attendu" width="1600" height="898" loading="lazy" decoding="async"/></button><figcaption class="cap"><h4>Écran d'atelier</h4><p>La production sur un moniteur de l'atelier.</p></figcaption></figure>
+      <figure class="slide"><button type="button" class="sl-img" data-zoom title="Agrandir"><img src="../assets/capturas/gen-mantenimiento.webp" alt="Écran de maintenance préventive avec alertes périodiques et rappels" width="1400" height="697" loading="lazy" decoding="async"/></button><figcaption class="cap"><h4>Maintenance préventive</h4><p>Alertes périodiques et historique.</p></figcaption></figure>
+      <figure class="slide"><button type="button" class="sl-img" data-zoom title="Agrandir"><img src="../assets/capturas/pc-chat.jpeg" alt="Chat IA" width="1905" height="862" loading="lazy" decoding="async"/></button><figcaption class="cap"><h4>Chat IA + support Bitt</h4><p>Posez vos questions en langage naturel ; parlez à Bitt.</p></figcaption></figure>
+      <figure class="slide"><button type="button" class="sl-img" data-zoom title="Agrandir"><img src="../assets/capturas/pc-informes.jpeg" alt="Rapports" width="1892" height="862" loading="lazy" decoding="async"/></button><figcaption class="cap"><h4>Rapports PDF</h4><p>Mensuels et bimensuels, aussi par e-mail.</p></figcaption></figure>
+    </div>
+
+    <div class="shots-sub">Sur mobile, dans votre poche</div>
+    <div class="movil-row sw">
+      <div class="movil-phone"><button type="button" class="zoom-b" data-zoom title="Agrandir"><img src="../assets/capturas/movil-dashboard.jpeg" alt="Tableau de bord sur mobile" width="1010" height="2048" loading="lazy" decoding="async"/></button><span>Tableau de bord en temps réel</span></div>
+      <div class="movil-phone"><button type="button" class="zoom-b" data-zoom title="Agrandir"><img src="../assets/capturas/movil-chat.jpeg" alt="Chat IA sur mobile" width="1012" height="2048" loading="lazy" decoding="async"/></button><span>Chat IA</span></div>
+      <div class="movil-phone"><button type="button" class="zoom-b" data-zoom title="Agrandir"><img src="../assets/capturas/movil-informes.jpeg" alt="Rapports sur mobile" width="1009" height="2048" loading="lazy" decoding="async"/></button><span>Rapports PDF</span></div>
+    </div>
+  </div>
+</section>
+
 <!-- PROBLEMA / SOLUCION -->
 <section class="section ba">
   <div class="container">
@@ -341,79 +430,22 @@ footer .yr{font-style:italic;color:#8a928c;margin-top:6px}
 <section class="section features" id="features">
   <div class="container">
     <h2 class="section-title">Toute votre scierie, sur une seule plateforme</h2>
-    <p class="section-sub">Production en direct, alertes, rapports et maintenance au même endroit. Conçue pour le quotidien industriel&nbsp;: claire, rapide et accessible depuis n'importe quel appareil.</p>
-    <div class="shots-sub">Votre production, à la minute</div>
-    <div class="fgrid">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div><h3>Tableau de bord en temps réel</h3><p>Production cumulée du jour, instantanément, sur PC et mobile&nbsp;: m³, planches, noyaux et dosses.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 17l9 5 9-5"/></svg></div><h3>Noyaux et dosses, séparément</h3><p>Chaque ligne avec son objectif, sa production par heure et les derniers noyaux ou dosses scannés, avec leurs dimensions.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></div><h3>Objectifs et commandes</h3><p>Fixez un objectif par indicateur (m³, planches, noyaux, dosses). Quand il est atteint, une commande est comptée comme terminée et vous êtes prévenu avec l'heure exacte&nbsp;; au-delà, le graphique montre le stock.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><path d="M12 17h.01"/></svg></div><h3>Sommes-nous dans la norme aujourd'hui&nbsp;?</h3><p>Compare ce que vous avez produit à une journée normale à cette même heure, d'après vos 12 dernières semaines. Par jour, semaine et mois.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M18 7a6 6 0 1 0 0 10"/><path d="M4 10h9M4 14h9"/></svg></div><h3>Les euros produits</h3><p>Chiffre d'affaires, coût du bois et bénéfice estimé, avec vos prix, l'essence qui entre et le rendement de votre ligne.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Historique</h3><p>Remontez sur la période de votre choix&nbsp;: m³, planches, noyaux et dosses par jour, avec maximum, minimum, moyenne et total.</p></div>
+    <p class="section-sub">Production, alertes, rapports et maintenance au même endroit.</p>
+    <div class="chips">
+      <div class="chip"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div><div><b>Production en direct</b><span class="s">m³, planches, noyaux et dosses</span></div></div>
+      <div class="chip"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></div><div><b>Objectifs et commandes</b><span class="s">Vous prévient à l'atteinte</span></div></div>
+      <div class="chip"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><path d="M12 17h.01"/></svg></div><div><b>Sommes-nous dans la norme aujourd'hui&nbsp;?</b><span class="s">Face à une journée normale</span></div></div>
+      <div class="chip"><div class="ic"><svg viewBox="0 0 24 24"><path d="M18 7a6 6 0 1 0 0 10"/><path d="M4 10h9M4 14h9"/></svg></div><div><b>Les euros produits</b><span class="s">Revenu, coût et marge</span></div></div>
+      <div class="chip"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><div><b>Historique</b><span class="s">Toute période, par indicateur</span></div></div>
+      <div class="chip"><div class="ic"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><div><b>Alertes sur mobile et par e-mail</b><span class="s">Objectifs, ligne arrêtée, résumés</span></div></div>
+      <div class="chip"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></div><div><b>Rapports PDF et résumé quotidien</b><span class="s">Chaque matin et chaque mois</span></div></div>
+      <div class="chip"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><div><b>Chat IA</b><span class="s">Répond avec vos données réelles</span></div></div>
+      <div class="chip"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><div><b>Maintenance préventive</b><span class="s">Tâches, alertes et historique</span></div></div>
+      <div class="chip"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><div><b>Un assistant avec vos manuels</b><span class="s">Répond et cite le passage</span></div></div>
+      <div class="chip"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><div><b>Écran d'atelier</b><span class="s">La production sur un moniteur</span></div></div>
+      <div class="chip"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><div><b>PWA mobile (Pro)</b><span class="s">Installable, sans boutique d'applications</span></div></div>
     </div>
-    <div class="shots-sub">Alertes et rapports, sans les demander</div>
-    <div class="fgrid">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Toutes les alertes au même endroit</h3><p>Objectifs atteints, résumés et alertes de l'usine, filtrés par type, avec un compteur des alertes non lues.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>Alertes sur mobile et par e-mail</h3><p>Notifications push sur le mobile et e-mails, jusqu'à 4 adresses. Vous choisissez ce dont vous voulez être prévenu.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></div><h3>Un résumé chaque matin</h3><p>À 08h30, comment s'est passée la veille. Et le lundi, le résumé de la semaine par e-mail.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></div><h3>Rapports PDF</h3><p>Mensuels et bimensuels, et celui de l'année complète en janvier. Résumé, production quotidienne, attendu face au réel et conclusions.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><h3>Ligne arrêtée ou au ralenti</h3><p>Si aucune production n'arrive, ou si elle est plus lente que d'habitude, vous êtes alerté&nbsp;; l'alerte se ferme toute seule au retour à la normale.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Chat IA</h3><p>Posez vos questions en langage naturel («&nbsp;comment va-t-on cette semaine&nbsp;?&nbsp;», «&nbsp;compare ce mois avec le précédent&nbsp;») et obtenez des réponses tirées de vos données réelles.</p></div>
-    </div>
-    <div class="shots-sub">Maintenance de la ligne</div>
-    <div class="fgrid">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div><h3>Maintenance préventive</h3><p>Des tâches qui se répètent tous les X jours ou une seule fois, avec alerte par e-mail ou sur mobile et l'historique de ce qui a été fait ou non.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div><h3>Un assistant avec vos manuels</h3><p>Posez-lui vos questions comme à un collègue&nbsp;: il répond avec ce que disent vos manuels et cite le paragraphe. Si ce n'est pas écrit, il vous le dit&nbsp;; il n'invente rien.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><h3>Documentation et rapport mensuel</h3><p>Un classeur de manuels et de fiches (PDF, JPG, PNG, WEBP) et, chaque mois, un rapport PDF de la maintenance réalisée&nbsp;: utile pour un audit.</p></div>
-    </div>
-    <div class="shots-sub">Pour toute votre équipe</div>
-    <div class="fgrid">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>PWA mobile (Pro)</h3><p>Installez-la comme une application, sans passer par un store, et recevez des notifications push en temps réel.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="10" cy="7" r="4"/><path d="M21 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg></div><h3>Utilisateurs et droits d'accès</h3><p>Chacun avec son e-mail et son mot de passe. Vous décidez quelles sections chaque personne voit et pouvez couper son accès immédiatement.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Écran d'atelier</h3><p>Un moniteur fixe dans l'atelier avec la production en grand, le feu tricolore et la courbe réel face à attendu. Sans menus, et il s'allume tout seul avec le PC.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>L'état de la ligne d'un coup d'œil</h3><p>«&nbsp;En ligne&nbsp;» tant que des données arrivent&nbsp;; après 3 minutes sans rien recevoir, elle passe à «&nbsp;Hors ligne&nbsp;». Vous savez toujours si la ligne est connectée.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg></div><h3>Des réglages sur mesure</h3><p>Vos prix, le bois qui entre, qui reçoit les alertes et qui a accès&nbsp;: tout est prêt en une dizaine de minutes.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M5.6 5.6l3.5 3.5M14.9 14.9l3.5 3.5M18.4 5.6l-3.5 3.5M9.1 14.9l-3.5 3.5"/></svg></div><h3>Le support Bitt dans l'application</h3><p>Un chat avec de vraies personnes de Bitt, sans quitter la plateforme, pour vos questions et incidents.</p></div>
-    </div>
-    <div class="prod-cta">
-      <p>Vous voulez aussi savoir quelle machine s'arrête, combien de temps et pourquoi&nbsp;? C'est le rôle du module Productivité.</p>
-      <a href="#productividad" class="btn btn-outline">Voir Productivité</a>
-    </div>
-  </div>
-</section>
-
-<!-- GALERIA -->
-<section class="section shots" id="capturas">
-  <div class="container">
-    <h2 class="section-title">Découvrez-la de l'intérieur</h2>
-    <p class="section-sub">Captures d'écran réelles de la plateforme BottMill en fonctionnement.</p>
-    <div class="shots-grid">
-      <div class="shot-card wide"><img src="../assets/capturas/pc-dashboard.jpeg" alt="Tableau de bord en temps réel"/><div class="cap"><h4>Tableau de bord en temps réel</h4><p>Production cumulée du jour, indicateurs par mesure, objectif et zone de stock.</p></div></div>
-      <div class="shot-card"><img src="../assets/capturas/pc-chat.jpeg" alt="Chat IA"/><div class="cap"><h4>Chat IA + support Bitt</h4><p>Posez vos questions en langage naturel et contactez Bitt depuis le même chat.</p></div></div>
-      <div class="shot-card"><img src="../assets/capturas/pc-objetivos.jpeg" alt="Objectifs du jour"/><div class="cap"><h4>Objectifs du jour</h4><p>Un objectif par indicateur (m³, noyaux, dosses) avec barre de progression et stock.</p></div></div>
-      <div class="shot-card"><img src="../assets/capturas/pc-hora.jpeg" alt="Production par heure"/><div class="cap"><h4>Production par heure + historique</h4><p>Courbe de production par heure et dernières pièces scannées avec leurs mesures.</p></div></div>
-      <div class="shot-card"><img src="../assets/capturas/pc-informes.jpeg" alt="Rapports"/><div class="cap"><h4>Rapports PDF</h4><p>Mensuels et bimensuels, prêts à télécharger et envoyés par e-mail.</p></div></div>
-    </div>
-
-    <div class="shots-sub">Sur mobile, dans votre poche</div>
-    <div class="movil-row">
-      <div class="movil-phone"><img src="../assets/capturas/movil-dashboard.jpeg" alt="Tableau de bord sur mobile"/><span>Tableau de bord en temps réel</span></div>
-      <div class="movil-phone"><img src="../assets/capturas/movil-chat.jpeg" alt="Chat IA sur mobile"/><span>Chat IA</span></div>
-      <div class="movil-phone"><img src="../assets/capturas/movil-informes.jpeg" alt="Rapports sur mobile"/><span>Rapports PDF</span></div>
-    </div>
-
-    <div class="shots-sub">Le rapport PDF que vous recevez chaque mois</div>
-    <div class="shots-grid">
-      <div class="shot-card"><img src="../assets/capturas/informe-1.jpeg" alt="Rapport PDF · synthèse"/><div class="cap"><h4>Synthèse + production quotidienne</h4><p>Les indicateurs du mois, la comparaison avec la période précédente et un graphique quotidien avec l'objectif.</p></div></div>
-      <div class="shot-card"><img src="../assets/capturas/informe-2.jpeg" alt="Rapport PDF · détail et conclusions"/><div class="cap"><h4>Détail et conclusions</h4><p>Répartition par type de pièce, résumé hebdomadaire, alertes et conclusions automatiques.</p></div></div>
-    </div>
-
-    <div class="shots-sub">Écran d'atelier, historique et maintenance</div>
-    <div class="shots-grid">
-      <div class="shot-card wide"><img src="../assets/capturas/gen-pantalla-taller.webp" alt="Écran d'atelier avec la production du jour et la courbe réel face à attendu" title="Écran d'atelier avec la production du jour et la courbe réel face à attendu" width="1600" height="898" loading="lazy" decoding="async"/><div class="cap"><h4>Écran d'atelier</h4><p>Un moniteur dans l'atelier avec la production du jour, le feu tricolore et la courbe réel face à attendu. Sans menus, et il s'allume tout seul.</p></div></div>
-      <div class="shot-card"><img src="../assets/capturas/gen-historico.webp" alt="Écran Historique avec la production par jour et maximum, minimum, moyenne et total" title="Écran Historique avec la production par jour et maximum, minimum, moyenne et total" width="1600" height="729" loading="lazy" decoding="async"/><div class="cap"><h4>Historique</h4><p>Toute période, par indicateur&nbsp;: m³, planches, noyaux et dosses, avec maximum, minimum, moyenne et total.</p></div></div>
-      <div class="shot-card"><img src="../assets/capturas/gen-mantenimiento.webp" alt="Écran de maintenance préventive avec alertes périodiques et rappels" title="Écran de maintenance préventive avec alertes périodiques et rappels" width="1400" height="697" loading="lazy" decoding="async"/><div class="cap"><h4>Maintenance préventive</h4><p>Des alertes qui se répètent tous les X jours ou une seule fois, avec l'historique de ce qui a été fait.</p></div></div>
-    </div>
+    <p class="more-line">Et aussi : utilisateurs avec droits d'accès, réglages sur mesure et chat de support Bitt dans l'application.</p>
   </div>
 </section>
 
@@ -422,49 +454,32 @@ footer .yr{font-style:italic;color:#8a928c;margin-top:6px}
   <div class="container">
     <span class="prod-tag"></span>
     <h2 class="section-title">Productivité : combien de temps chaque machine perd, et pourquoi</h2>
-    <p class="section-sub">Chaque arrêt de chaque machine, mesuré à la minute. Vous voyez qui est responsable, ce qui l'a causé et où part votre temps. Sans papier, sans tableur fait à la main.</p>
-    <div class="shots-grid">
-      <div class="shot-card wide"><img src="../assets/capturas/prod-envivo-pc.webp" alt="Écran En direct de Productivité : les lignes de noyaux, de dosses et de déchiquetage, avec une machine à l'arrêt" title="Écran En direct de Productivité : les lignes de noyaux, de dosses et de déchiquetage, avec une machine à l'arrêt" width="1600" height="900" loading="lazy" decoding="async"/><div class="cap"><h4>Votre ligne, en direct</h4><p>Le schéma de vos lignes (noyaux, dosses et déchiquetage) avec l'état de chaque machine, le flux animé, la cadence, le % d'efficacité et les minutes perdues. Sur PC, tablette ou mobile.</p></div></div>
+    <p class="section-sub">Chaque arrêt de chaque machine, à la minute : sa cause et où part votre temps.</p>
+    <p class="swipe-hint">Faites défiler · touchez pour agrandir</p>
+    <div class="carousel c3">
+      <figure class="slide"><button type="button" class="sl-img" data-zoom title="Agrandir"><img src="../assets/capturas/prod-envivo-pc.webp" alt="Écran En direct de Productivité : les lignes de noyaux, de dosses et de déchiquetage, avec une machine à l'arrêt" width="1600" height="900" loading="lazy" decoding="async"/></button><figcaption class="cap"><h4>Votre ligne, en direct</h4><p>Chaque machine avec son état, sa cadence et ses minutes perdues.</p></figcaption></figure>
+      <figure class="slide"><button type="button" class="sl-img" data-zoom title="Agrandir"><img src="../assets/capturas/prod-culpa.webp" alt="Une machine à l'arrêt sur la ligne de noyaux ; les autres, bloquées ou sans matière à cause d'elle" width="1330" height="526" loading="lazy" decoding="async"/></button><figcaption class="cap"><h4>Une machine s'est arrêtée</h4><p>Le temps perdu va à celle qui s'est arrêtée en premier.</p></figcaption></figure>
+      <figure class="slide"><button type="button" class="sl-img" data-zoom title="Agrandir"><img src="../assets/capturas/prod-detalle.webp" alt="Détail d'une machine avec sa courbe et ses derniers incidents" width="1100" height="966" loading="lazy" decoding="async"/></button><figcaption class="cap"><h4>Touchez une machine et voyez-la de l'intérieur</h4><p>Cadence, 30 dernières minutes et incidents.</p></figcaption></figure>
+      <figure class="slide"><button type="button" class="sl-img" data-zoom title="Agrandir"><img src="../assets/capturas/prod-causas.webp" alt="Boutons de cause sur la tablette : panne électrique, manque de matière, maintenance…" width="1100" height="510" loading="lazy" decoding="async"/></button><figcaption class="cap"><h4>Un geste sur la tablette</h4><p>L'opérateur choisit la cause de chaque arrêt.</p></figcaption></figure>
+      <figure class="slide"><button type="button" class="sl-img" data-zoom title="Agrandir"><img src="../assets/capturas/prod-eficiencia.webp" alt="Écran Efficacité : efficacité de la ligne, temps perdu, goulot d'étranglement et causes" width="1600" height="900" loading="lazy" decoding="async"/></button><figcaption class="cap"><h4>Efficacité du mois</h4><p>Temps perdu, goulot d'étranglement et causes.</p></figcaption></figure>
+      <figure class="slide"><button type="button" class="sl-img" data-zoom title="Agrandir"><img src="../assets/capturas/prod-informe.webp" alt="Page du rapport mensuel de Productivité en PDF" width="1121" height="651" loading="lazy" decoding="async"/></button><figcaption class="cap"><h4>Rapport mensuel en PDF</h4><p>« Le mois en une page », avec le logo de votre entreprise.</p></figcaption></figure>
     </div>
-    <div class="fgrid">
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3>L'état de chaque machine, à l'instant</h3><p>En production, à l'arrêt, bloquée ou sans matière, avec la cadence et les minutes perdues de chacune.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><h3>Qui est responsable</h3><p>Si une machine s'arrête et que les autres suivent, le temps perdu est attribué à celle qui s'est arrêtée la première.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Chaque arrêt, avec sa cause</h3><p>Automatique, grâce aux signaux de l'automate, ou d'un geste de l'opérateur sur la tablette. Les arrêts planifiés sont visibles mais ne comptent pas comme une perte.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-4"/></svg></div><h3>Efficacité et goulot d'étranglement</h3><p>Par machine et par ligne, par jour, semaine ou mois. Vous voyez la machine qui vous coûte le plus et la cause qui prend le plus de temps.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></div><h3>Des rapports sans les demander</h3><p>PDF mensuel avec le logo de votre entreprise, Excel, tous les rapports dans un seul e-mail et le résumé Productivité du matin.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>Assistant IA</h3><p>Posez-lui des questions sur votre ligne : il répond avec vos propres chiffres. Avec des boutons pour les questions habituelles.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12"/><path d="M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/></svg></div><h3>Vos causes et vos formats</h3><p>Choisissez les causes d'arrêt et de micro-arrêt de chaque machine, ou de toute la ligne, et les formats que vous produisez.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M1 14h6M9 8h6M17 16h6"/></svg></div><h3>Des seuils sur mesure</h3><p>Décidez à partir de combien de secondes une machine qui ne produit pas est en micro-arrêt, et à partir de combien de minutes en arrêt. Ou laissez en automatique.</p></div>
-      <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Écran d'atelier</h3><p>La ligne en direct sur un moniteur de l'atelier, sans menus, pour que toute l'équipe voie où elle en est.</p></div>
+    <div class="movil-row sw">
+      <div class="movil-phone"><button type="button" class="zoom-b" data-zoom title="Agrandir"><img src="../assets/capturas/prod-envivo-movil.webp" alt="Écran En direct de Productivité sur mobile" width="780" height="1688" loading="lazy" decoding="async"/></button><span>En direct, sur mobile</span></div>
+      <div class="movil-phone"><button type="button" class="zoom-b" data-zoom title="Agrandir"><img src="../assets/capturas/prod-asistente-movil.webp" alt="Assistant IA de Productivité sur mobile" width="700" height="1120" loading="lazy" decoding="async"/></button><span>Assistant IA</span></div>
     </div>
-
-    <div class="shots-sub">Quand quelque chose s'arrête, vous savez qui est responsable</div>
-    <div class="shots-grid">
-      <div class="shot-card wide"><img src="../assets/capturas/prod-culpa.webp" alt="Une machine à l'arrêt sur la ligne de noyaux ; les autres, bloquées ou sans matière à cause d'elle" title="Une machine à l'arrêt sur la ligne de noyaux ; les autres, bloquées ou sans matière à cause d'elle" width="1330" height="526" loading="lazy" decoding="async"/><div class="cap"><h4>Une machine s'est arrêtée</h4><p>Celles d'avant se bloquent et celles d'après manquent de bois. Le temps perdu n'est attribué qu'à celle qui s'est arrêtée la première.</p></div></div>
-      <div class="shot-card"><img src="../assets/capturas/prod-detalle.webp" alt="Détail d'une machine avec sa courbe et ses derniers incidents" title="Détail d'une machine avec sa courbe et ses derniers incidents" width="1100" height="966" loading="lazy" decoding="async"/><div class="cap"><h4>Touchez une machine et voyez-la de l'intérieur</h4><p>Cadence, courbe des 30 dernières minutes et derniers incidents, chacun avec sa cause.</p></div></div>
-      <div class="shot-card"><img src="../assets/capturas/prod-causas.webp" alt="Boutons de cause sur la tablette : panne électrique, manque de matière, maintenance…" title="Boutons de cause sur la tablette : panne électrique, manque de matière, maintenance…" width="1100" height="510" loading="lazy" decoding="async"/><div class="cap"><h4>Un geste sur la tablette</h4><p>L'opérateur sélectionne les arrêts et touche la cause. Si la cause automatique n'est pas la bonne, il la change.</p></div></div>
+    <div class="chips">
+      <div class="chip"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><div><b>L'état de chaque machine</b><span class="s">En marche, arrêtée ou sans matière</span></div></div>
+      <div class="chip"><div class="ic"><svg viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></div><div><b>Qui est responsable</b><span class="s">Le temps perdu, à la première arrêtée</span></div></div>
+      <div class="chip"><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><div><b>Chaque arrêt, avec sa cause</b><span class="s">Automatique ou d'un geste sur la tablette</span></div></div>
+      <div class="chip"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-4"/></svg></div><div><b>Efficacité et goulot d'étranglement</b><span class="s">Par machine, ligne et période</span></div></div>
     </div>
-
-    <div class="shots-sub">Où et pourquoi on perd du temps</div>
-    <div class="shots-grid">
-      <div class="shot-card wide"><img src="../assets/capturas/prod-eficiencia.webp" alt="Écran Efficacité : efficacité de la ligne, temps perdu, goulot d'étranglement et causes" title="Écran Efficacité : efficacité de la ligne, temps perdu, goulot d'étranglement et causes" width="1600" height="900" loading="lazy" decoding="async"/><div class="cap"><h4>Efficacité du mois</h4><p>L'efficacité de la ligne face à l'objectif, le temps perdu, le goulot d'étranglement et chaque cause classée par le temps qu'elle prend.</p></div></div>
-    </div>
-
-    <div class="shots-sub">Rapports et assistant, toujours à portée de main</div>
-    <div class="movil-row">
-      <div class="movil-phone"><img src="../assets/capturas/prod-envivo-movil.webp" alt="Écran En direct de Productivité sur mobile" title="Écran En direct de Productivité sur mobile" width="780" height="1688" loading="lazy" decoding="async"/><span>En direct, sur mobile</span></div>
-      <div class="movil-phone"><img src="../assets/capturas/prod-asistente-movil.webp" alt="Assistant IA de Productivité sur mobile" title="Assistant IA de Productivité sur mobile" width="700" height="1120" loading="lazy" decoding="async"/><span>Assistant IA</span></div>
-    </div>
-    <div class="shots-grid">
-      <div class="shot-card"><img src="../assets/capturas/prod-informe.webp" alt="Page du rapport mensuel de Productivité en PDF" title="Page du rapport mensuel de Productivité en PDF" width="1121" height="651" loading="lazy" decoding="async"/><div class="cap"><h4>Rapport mensuel en PDF</h4><p>« Le mois en une page » et le détail de chaque machine, avec le logo de votre entreprise.</p></div></div>
-      <div class="shot-card"><img src="../assets/capturas/prod-excel.webp" alt="Feuille Excel exportée avec les arrêts d'une machine" title="Feuille Excel exportée avec les arrêts d'une machine" width="1160" height="489" loading="lazy" decoding="async"/><div class="cap"><h4>Export Excel</h4><p>Arrêts, micro-arrêts, changements de format et production de chaque machine, une feuille par machine.</p></div></div>
-    </div>
-
+    <p class="more-line">Et aussi : rapports PDF et Excel, assistant IA, écran d'atelier, causes et seuils sur mesure.</p>
     <div class="shots-sub">Comment ça s'installe</div>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><h4>Des capteurs sur les machines</h4><p>Bitt installe des cellules photoélectriques sur les machines que vous voulez mesurer.</p></div>
-      <div class="step"><div class="n">2</div><h4>Un automate Bitt</h4><p>Un automate Schneider, monté et programmé par Bitt, envoie les signaux à la plateforme.</p></div>
-      <div class="step"><div class="n">3</div><h4>Rien à changer sur vos machines</h4><p>Les capteurs s’ajoutent à ce que vous avez déjà. Installation clé en main.</p></div>
+    <div class="stepline">
+      <div><span class="n">1</span>Des capteurs sur les machines</div>
+      <div><span class="n">2</span>Un automate Bitt</div>
+      <div><span class="n">3</span>Rien à changer sur vos machines</div>
     </div>
 
     <div class="prod-cta">
@@ -632,6 +647,29 @@ document.getElementById('demoForm').addEventListener('submit',function(e){
   var body='Nom : '+n+'%0D%0AEntreprise : '+emp+'%0D%0ATéléphone : '+tel+'%0D%0A%0D%0A'+m;
   window.location.href='mailto:bitt@bitt.es?subject='+encodeURIComponent('Demande de démo BottMill')+'&body='+body;
 });
+</script>
+<script>
+(function(){
+  var lb=document.createElement('div');lb.className='lb';lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
+  var im=document.createElement('img');im.alt='';
+  var x=document.createElement('button');x.type='button';x.className='x';x.innerHTML='&times;';x.setAttribute('aria-label','Fermer');
+  lb.appendChild(im);lb.appendChild(x);document.body.appendChild(lb);
+  var last=null;
+  function close(){lb.classList.remove('open');document.body.classList.remove('lb-open');im.removeAttribute('src');if(last){last.focus();last=null;}}
+  function open(btn){
+    var src=btn.querySelector('img');if(!src)return;
+    last=btn;im.alt=src.alt||'';
+    im.onload=function(){var w=im.naturalWidth>im.naturalHeight&&window.innerWidth<=600;im.style.cssText=w?'max-width:none;max-height:none;width:210vw':'';};
+    im.src=src.currentSrc||src.src;
+    lb.classList.add('open');document.body.classList.add('lb-open');lb.scrollTop=0;lb.scrollLeft=0;x.focus();
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-zoom]');
+    if(b){e.preventDefault();open(b);return;}
+    if(lb.classList.contains('open')&&(e.target===lb||e.target===x))close();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('open'))close();});
+})();
 </script>
 </body>
 </html>
